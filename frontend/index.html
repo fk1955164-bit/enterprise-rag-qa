@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Document Q&A | RAG Citation Engine</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">RAG ENGINE</span>
+      <h1>Enterprise Document Q&amp;A &amp; Citation Assistant</h1>
+    </div>
+    <a href="/docs" target="_blank" class="api-link">Swagger API Docs ↗</a>
+  </header>
+
+  <main class="container">
+    <!-- Left Sidebar: Document Ingestion -->
+    <aside class="sidebar">
+      <section class="card">
+        <h2>1. Upload PDF Knowledge Base</h2>
+        <p class="muted">Upload contracts, policies, or reports to index into ChromaDB.</p>
+
+        <form id="uploadForm">
+          <label class="file-drop" for="pdfInput">
+            <input type="file" id="pdfInput" accept=".pdf" required />
+            <span id="fileNameLabel">Choose a PDF file...</span>
+          </label>
+          <button type="submit" id="uploadBtn" class="btn primary">Index Document</button>
+        </form>
+        <div id="uploadStatus" class="status-msg"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header-row">
+          <h2>Indexed Documents</h2>
+          <button type="button" id="clearBtn" class="btn danger-outline">Clear All</button>
+        </div>
+        <p id="chunkStats" class="muted">0 chunks indexed</p>
+        <ul id="docList" class="doc-list"></ul>
+      </section>
+    </aside>
+
+    <!-- Right Main Area: Question & Citations -->
+    <section class="qa-panel">
+      <div class="card">
+        <h2>2. Ask Grounded Questions</h2>
+        <form id="askForm" class="ask-form">
+          <div class="controls-row">
+            <label for="sourceFilter">Scope:</label>
+            <select id="sourceFilter">
+              <option value="">All Indexed Documents</option>
+            </select>
+          </div>
+          <textarea
+            id="questionInput"
+            rows="3"
+            placeholder="e.g., What are the termination notice requirements or payment terms?"
+            required
+          ></textarea>
+          <button type="submit" id="askBtn" class="btn primary">Ask Question</button>
+        </form>
+      </div>
+
+      <div id="answerCard" class="card hidden">
+        <div class="card-header-row">
+          <h2>Grounded Answer</h2>
+          <span id="latencyBadge" class="pill"></span>
+        </div>
+        <div id="answerBody" class="answer-text"></div>
+
+        <h3>Source Citations</h3>
+        <div id="citationsGrid" class="citations-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
